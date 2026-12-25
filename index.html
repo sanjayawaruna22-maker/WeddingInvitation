@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanjaya & Kavindi Wedding Invitation</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg,#fdf6ec,#fffaf7);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:700px;
+    text-align:center;
+}
+
+.envelope{
+    background:#d4af37;
+    width:320px;
+    height:220px;
+    margin:auto;
+    position:relative;
+    cursor:pointer;
+    border-radius:8px;
+    box-shadow:0 15px 35px rgba(0,0,0,.2);
+    transition:.8s;
+}
+
+.envelope:before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    border-left:160px solid transparent;
+    border-right:160px solid transparent;
+    border-top:110px solid #c59d27;
+    transform-origin:top;
+    transition:.8s;
+}
+
+.envelope.open:before{
+    transform:rotateX(180deg);
+}
+
+.greeting{
+    margin-bottom:25px;
+    color:#8a6b00;
+}
+
+.greeting h2{
+    font-size:32px;
+}
+
+.greeting p{
+    margin-top:10px;
+}
+
+.btn{
+    margin-top:25px;
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    background:#b68a19;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.invitation{
+    display:none;
+    animation:fadeIn 1.5s;
+}
+
+.invitation img{
+    width:100%;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.details{
+    margin-top:20px;
+    color:#5e4b00;
+}
+
+.details h1{
+    margin-bottom:10px;
+}
+
+.action-buttons{
+    margin-top:25px;
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.action-buttons a{
+    text-decoration:none;
+    background:#b68a19;
+    color:white;
+    padding:12px 20px;
+    border-radius:30px;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="welcome">
+
+        <div class="greeting">
+            <h2 id="guestName">Dear Guest</h2>
+            <p>You are warmly invited to celebrate the wedding of</p>
+            <h1>Sanjaya & Kavindi</h1>
+        </div>
+
+        <div id="envelope" class="envelope"></div>
+
+        <button class="btn" onclick="openInvitation()">
+            Open Invitation
+        </button>
+
+    </div>
+
+    <div class="invitation" id="invitation">
+
+        <img src="invitation.jpg" alt="Wedding Invitation">
+
+        <div class="details">
+            <h1>Sanjaya & Kavindi</h1>
+
+            <p><strong>Date:</strong> Wednesday, 20 January 2027</p>
+            <p><strong>Venue:</strong> Tamarind Banquet</p>
+            <p><strong>Time:</strong> 9.00 AM - 4.00 PM</p>
+        </div>
+
+        <div class="action-buttons">
+
+            <a href="https://maps.app.goo.gl/jobAg3ZwKR4xR97R8?g_st=aw"
+               target="_blank">
+               📍 View Location
+            </a>
+
+            <a id="rsvpButton" href="#">
+               ❤️ RSVP via WhatsApp
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+const guest = params.get("guest") || "Special Guest";
+
+document.getElementById("guestName").innerHTML =
+"Dear " + guest + ",";
+
+const phone = "94776873018";
+
+const whatsappMessage =
+`Hello Sanjaya,
+
+I am pleased to confirm my attendance at your wedding.
+
+Guest Name: ${guest}
+
+Congratulations to Sanjaya & Kavindi.
+
+Regards,
+${guest}`;
+
+document.getElementById("rsvpButton").href =
+`https://wa.me/${phone}?text=${encodeURIComponent(whatsappMessage)}`;
+
+function openInvitation(){
+
+    document.getElementById("envelope")
+        .classList.add("open");
+
+    setTimeout(()=>{
+        document.getElementById("welcome")
+            .style.display = "none";
+
+        document.getElementById("invitation")
+            .style.display = "block";
+    },800);
+}
+
+</script>
+
+</body>
+</html>
